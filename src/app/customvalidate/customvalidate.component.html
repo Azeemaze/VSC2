@@ -1,0 +1,24 @@
+<p>customvalidate works!</p>
+<!-- <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <input formControl="name" placeholder="name">
+    <input formControl="email" placeholder="email">
+    <input formControl="age" type="number" placeholder="age">
+    <button type="submit" [disabled]="myForm.invalid"></button>
+</form> -->
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+  <input formControlName="name" placeholder="Name">
+
+  <input formControlName="email" placeholder="Email">
+
+  <input formControlName="age" type="number" placeholder="Age">
+  <div *ngIf="myForm.get('age')?.hasError('invalidAge') && myForm.get('age')?.touched">
+    Age must be greater than 18
+  </div>
+
+  <button type="submit" [disabled]="myForm.invalid">
+    Submit
+  </button>
+
+</form>

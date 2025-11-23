@@ -1,0 +1,28 @@
+<p>examples works!</p>
+<p>{{ user.name | uppercase }}</p>
+<P> {{user.hello | lowercase }}</P>
+<P> {{user.date | date:'MM/dd/yyyy' }}</P>
+<P> {{user.currency | currency:'INR' }}</P>
+<p>{{ name | capitalize }}</p>
+
+
+<input type="text" [(ngModel)]="searchText" placeholder="Search fruit" />
+
+<ul>
+  <li *ngFor="let item of items | filter: searchText">
+    {{ item }}
+  </li>
+</ul>
+
+<input [(ngModel)]="searchText1" placeholder="Search">
+
+<li *ngFor="let fruit of fruits | pureFilter: searchText1">
+  {{ fruit }}
+</li>
+
+
+<input [(ngModel)]="searchText2" placeholder="Search">
+
+<li *ngFor="let fruit of fruits1 | pureFilter: searchText2">
+  {{ fruit }}
+</li>

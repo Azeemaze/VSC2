@@ -1,0 +1,65 @@
+<form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+
+  <!-- Name Field -->
+  <label>Name:</label>
+  <input
+    type="text"
+    name="name"
+    [(ngModel)]="user.name"
+    required
+    #nameRef="ngModel"
+  />
+  <div *ngIf="nameRef.touched && nameRef.invalid">
+    <small *ngIf="nameRef.errors?.['required']">Name is required.</small>
+  </div>
+
+  <!-- Email Field -->
+  <label>Email:</label>
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="user.email"
+    required
+    email
+    #emailRef="ngModel"
+  />
+  <div *ngIf="emailRef.touched && emailRef.invalid">
+    <small *ngIf="emailRef.errors?.['required']">Email is required.</small>
+    <small *ngIf="emailRef.errors?.['email']">Enter a valid email.</small>
+  </div>
+
+  <!-- Age Field -->
+  <label>Age:</label>
+  <input
+    type="number"
+    name="age"
+    [(ngModel)]="user.age"
+    #ageRef="ngModel"
+  />
+
+  <!-- Submit Button -->
+  <button type="submit" [disabled]="userForm.invalid">Submit</button>
+</form>
+<table border="1" cellpadding="8" cellspacing="0" *ngIf="userData && userData.length">
+  <thead>
+    <tr>
+      <th>Sl No</th>
+      <th>Name</th>
+      <th>Language</th>
+      <th>ID</th>
+      <th>Bio</th>
+      <th>Version</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let user of userData ; let i = index">
+      <td>{{i +1}}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.language }}</td>
+      <td>{{ user.id }}</td>
+      <td>{{ user.bio }}</td>
+      <td>{{ user.version }}</td>
+    </tr>
+  </tbody>
+</table>
